@@ -57,8 +57,7 @@ def mostrar_portada():
         .portada-bar {
             background-color:#8B0000;
             padding:20px 30px;
-            border-radius:10px;
-            position:relative;
+            border-radius:10px 10px 0 0;
         }
         .portada-bar h1 {
             color:white;
@@ -71,53 +70,27 @@ def mostrar_portada():
             font-weight:normal;
             margin:6px 0 0 0;
         }
-        .creado-por {
-            position:absolute;
-            top:16px;
-            right:20px;
-        }
-        .creado-por summary {
-            list-style:none;
-            cursor:pointer;
-            color:white;
-            font-size:13px;
-            border:1px solid rgba(255,255,255,0.6);
-            border-radius:6px;
-            padding:4px 10px;
-            display:inline-block;
-        }
-        .creado-por summary::-webkit-details-marker { display:none; }
-        .creado-por[open] summary {
-            background:rgba(255,255,255,0.15);
-        }
-        .creado-por .nombre {
-            color:white;
-            font-size:13px;
-            text-align:right;
-            margin-top:4px;
-        }
-        .creado-por .basado-en {
-            color:rgba(255,255,255,0.75);
-            font-size:10px;
-            text-align:right;
-            margin-top:2px;
-            font-style:italic;
-        }
         </style>
 
         <div class="portada-bar">
-            <details class="creado-por">
-                <summary>Creado por</summary>
-                <div class="nombre">Ing. Jesús Hernández</div>
-                <div class="basado-en">Julio 2026</div>
-                <div class="basado-en">Basado en el GWBASIC de Alí Hernández</div>
-            </details>
             <h1>INTER 1.1</h1>
             <h3>Módulo de Diagnóstico para pozos en Gas Lift Intermitente</h3>
         </div>
         """,
         unsafe_allow_html=True,
     )
+
+    # "Creado por" con un botón nativo de Streamlit (en vez de un <details>
+    # HTML manual), para evitar errores de DOM al mezclar toggles nativos
+    # del navegador con los rerenders de Streamlit/React.
+    _, col_creado_por = st.columns([5, 1])
+    with col_creado_por:
+        if st.button("ℹ️ Creado por", key="btn_creado_por"):
+            st.session_state["mostrar_creado_por"] = not st.session_state.get("mostrar_creado_por", False)
+    if st.session_state.get("mostrar_creado_por"):
+        st.caption("Ing. Jesús Hernández — Julio 2026")
+        st.caption("_Basado en el GWBASIC de Alí Hernández_")
+
 
     st.write("")
     c1, c2, c3, c4 = st.columns([1, 1, 1, 1])
